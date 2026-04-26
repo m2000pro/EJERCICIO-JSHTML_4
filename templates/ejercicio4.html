@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUARTO EJERCICIO</title>
+
+    <script>
+        var i=0;
+        codigo=new Array (11,23,67,34,21,76,54);
+        nombre=new Array("MIGUEL","IVAN","ANDRES","LARISSA","ALBERTO","GRACIELA","ADALBERTO");
+        apellido=new Array("SELVA","PETRLIK","PETRLIK","PETRLIK","PETRLIK","VASQUEZ","PETRLIK");
+        sexo=new Array("MASCULINO","MASCULINO","MASCULINO","FEMENINO","MASCULINO","FEMENINO","MASCULINO");
+        estado=new Array("SOLTERO","SOLTERO","CASADO","SOLTERO","SOLTERO","SOLTERO","VIUDO");
+    
+        function ImprimirTabla(id)
+        {
+            var strHtml="";
+            strHtml+="<h2>BIENVENIDO DE NUEVO</h2>"
+            strHtml+='<table border="10">';
+                strHtml+='<tr >';
+                    strHtml+='<td >  </td>'
+                    strHtml+='<td >CODIGO</td>';
+                    strHtml+='<td >NOMBRE</td>';
+                    strHtml+='<td >APELLIDO</td>';
+                    strHtml+='<td >SEXO</td>';
+                    strHtml+='<td >ESTADO CIVIL</td>';
+                strHtml+='</tr>';
+
+                    for (var j=0;j<codigo.length;j++)
+                    {
+                        strHtml+='<tr ';
+                        if(j%2==0)
+                        { strHtml+='bgcolor="yellow">';
+                        }else{strHtml+='bgcolor="red">';}
+                            strHtml+='<td ><input type="radio" name="rdelegir" value=""'+j+'"" onClick="seleccionar('+j+')"></td>';
+                            strHtml+='<td >'+codigo[j]+'</td>';
+                            strHtml+='<td >'+nombre[j]+'</td>';
+                            strHtml+='<td >'+apellido[j]+'</td>';
+                            strHtml+='<td >'+sexo[j]+'</td>';
+                            strHtml+='<td >'+estado[j]+'</td>';
+                        strHtml+='</tr >';
+                    }
+
+            strHtml+='</table>';
+            strHtml+='<br>';
+            strHtml+='<form action=/ejerc4>';
+                    strHtml+='<button type="submit">CERRAR SESION</button>';
+            strHtml+='</form>';
+            document.getElementById(id).innerHTML=strHtml;
+        }
+    </script>
+</head>
+<body onload="ImprimirTabla('tabla')">
+    <center>
+        <div id='tabla'>    
+        </div>
+    </center> 
+</body>
+</html>
